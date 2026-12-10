@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "author": "Grupo Contenedores UNT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "presencia", "top": -180, "left": -220, "attrs": { "distance": "100" } },
+    { "type": "wokwi-servo", "id": "tapa", "top": -200, "left": 200, "attrs": {} },
+    { "type": "wokwi-servo", "id": "flap", "top": -80, "left": 330, "attrs": {} },
+    { "type": "wokwi-a4988", "id": "driver", "top": 250, "left": 330, "attrs": {} },
+    { "type": "wokwi-stepper-motor", "id": "base", "top": 150, "left": 470, "attrs": {} },
+    { "type": "wokwi-hx711", "id": "balanza", "top": 300, "left": -260, "attrs": { "type": "5kg" } },
+    { "type": "wokwi-lcd2004", "id": "lcd", "top": 400, "left": 60, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-pushbutton", "id": "btnMetal", "top": 60, "left": -250, "attrs": { "color": "yellow", "label": "Metal" } },
+    { "type": "wokwi-pushbutton", "id": "btnObjeto", "top": 140, "left": -250, "attrs": { "color": "green", "label": "Objeto (IR)" } },
+    { "type": "wokwi-potentiometer", "id": "humedad", "top": -40, "left": -330, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 40, "left": 200, "attrs": { "volume": "0.2" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "presencia:VCC", "esp:5V", "red", [] ],
+    [ "presencia:GND", "esp:GND.1", "black", [] ],
+    [ "presencia:TRIG", "esp:23", "orange", [] ],
+    [ "presencia:ECHO", "esp:32", "purple", [] ],
+
+    [ "tapa:PWM", "esp:33", "orange", [] ],
+    [ "tapa:V+", "esp:5V", "red", [] ],
+    [ "tapa:GND", "esp:GND.2", "black", [] ],
+
+    [ "flap:PWM", "esp:25", "orange", [] ],
+    [ "flap:V+", "esp:5V", "red", [] ],
+    [ "flap:GND", "esp:GND.2", "black", [] ],
+
+    [ "driver:STEP", "esp:26", "blue", [] ],
+    [ "driver:DIR", "esp:27", "green", [] ],
+    [ "driver:SLEEP", "driver:RESET", "gray", [] ],
+    [ "driver:GND.1", "esp:GND.3", "black", [] ],
+    [ "driver:VDD", "esp:3V3", "red", [] ],
+    [ "driver:2B", "base:A-", "green", [] ],
+    [ "driver:2A", "base:A+", "green", [] ],
+    [ "driver:1A", "base:B+", "blue", [] ],
+    [ "driver:1B", "base:B-", "blue", [] ],
+
+    [ "balanza:VCC", "esp:3V3", "red", [] ],
+    [ "balanza:GND", "esp:GND.1", "black", [] ],
+    [ "balanza:DT", "esp:16", "green", [] ],
+    [ "balanza:SCK", "esp:17", "blue", [] ],
+
+    [ "lcd:VCC", "esp:5V", "red", [] ],
+    [ "lcd:GND", "esp:GND.3", "black", [] ],
+    [ "lcd:SDA", "esp:21", "green", [] ],
+    [ "lcd:SCL", "esp:22", "blue", [] ],
+
+    [ "btnMetal:1.l", "esp:18", "yellow", [] ],
+    [ "btnMetal:2.l", "esp:GND.1", "black", [] ],
+    [ "btnObjeto:1.l", "esp:19", "green", [] ],
+    [ "btnObjeto:2.l", "esp:GND.1", "black", [] ],
+
+    [ "humedad:VCC", "esp:3V3", "red", [] ],
+    [ "humedad:GND", "esp:GND.1", "black", [] ],
+    [ "humedad:SIG", "esp:34", "orange", [] ],
+
+    [ "buzzer:2", "esp:4", "red", [] ],
+    [ "buzzer:1", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
