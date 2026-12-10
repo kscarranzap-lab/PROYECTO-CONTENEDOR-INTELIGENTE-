@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contenedores inteligentes UNT</title>
+<style>
+:root{color-scheme:dark;--bg:#081411;--card:#11221d;--line:#294238;--ink:#f1fbf5;--muted:#a8beb3;--mint:#a7f374;--red:#ff9a8e;--amber:#ffd27d}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header{border-bottom:1px solid var(--line)}header>div,main{max-width:1260px;margin:auto;padding:0 28px}header>div{min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:inherit;text-decoration:none}nav{display:flex;gap:24px;color:var(--muted)}small,.muted{color:var(--muted)}small{font-size:.875rem}.brand{font-weight:800}.brand b{color:var(--mint);margin-right:10px}.demo,.pill{border:1px solid currentColor;border-radius:30px;padding:4px 10px;font-size:.875rem;white-space:nowrap}.demo{color:var(--mint)}main{padding-bottom:50px}.hero{margin:32px 0 18px;padding:34px;background:radial-gradient(ellipse at 93% 0,#39582b,transparent 60%),#13281e;border:1px solid var(--line);border-radius:24px}.hero small{color:var(--mint);font-weight:700}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.2rem,6vw,4.7rem);line-height:1.02;letter-spacing:-.065em;margin:12px 0}h2{font-size:1.35rem;letter-spacing:-.02em}p{margin-top:7px}.kpis,.grid,.alerts{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1.25fr 1fr;margin-top:22px}.alerts{grid-template-columns:repeat(3,1fr);margin-top:10px}.card,.kpi,.alert{border:1px solid var(--line);border-radius:17px;padding:20px;background:var(--card);min-width:0}.kpi strong{display:block;font-size:2rem;letter-spacing:-.06em}.section{margin-top:26px}.alert{text-align:left;width:100%;color:var(--ink);border-left:4px solid var(--status)}.alert strong{color:var(--status);display:block;font-size:1.25rem}.level{display:grid;grid-template-columns:1fr auto;gap:5px;margin-top:13px}.track{grid-column:span 2;height:9px;border-radius:10px;background:#263a33;overflow:hidden}.fill{height:100%;border-radius:10px}.map{position:relative;min-height:268px;margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 27px,#ffffff09 28px 29px),repeating-linear-gradient(90deg,#193029 0 27px,#ffffff12 28px 29px)}.zone{position:absolute;background:#253f34;border:1px solid #3d5b4c;border-radius:10px;transform:rotate(-12deg)}button,select{font:inherit;color:inherit;cursor:pointer}button:hover,button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.pin{position:absolute;transform:translate(-50%,-50%);padding:4px 9px;border:1px solid var(--status);border-radius:20px;background:#10211b;color:var(--status);font-weight:800}.pin[aria-pressed=true]{background:var(--status);color:#111b12}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.filters button,select,.list button{border:1px solid var(--line);border-radius:9px;background:#152b23;padding:5px 10px}.filters button[aria-pressed=true],.list button[aria-pressed=true]{background:var(--mint);color:#152411}.list{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}.stack{display:flex;height:18px;overflow:hidden;border-radius:20px;margin:20px 0}.legend>div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.table{overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);text-align:left}th{font-size:.875rem;color:var(--muted)}details{margin-top:20px}summary{cursor:pointer}pre{overflow:auto;color:var(--mint)}@media(max-width:740px){nav{display:none}.grid{grid-template-columns:1fr}.kpis,.alerts{grid-template-columns:repeat(2,1fr)}header>div,main{padding-inline:14px}.hero{padding:23px}.card,.alert,.kpi{padding:14px}}@media(max-width:380px){.alerts{grid-template-columns:1fr}}
+</style>
+<header><div><a class="brand" href="#inicio"><b>UNT</b> Contenedores inteligentes</a><nav aria-label="Secciones"><a href="#alertas">Alertas</a><a href="#campus">Campus</a><a href="#datos">Datos</a><a href="#historial">Historial</a></nav><span class="demo">Datos simulados</span></div></header>
+<main id="inicio">
+<section class="hero"><small>Ciudad Universitaria · Programación II</small><h1>Monitoreo de residuos</h1><p><b>2 contenedores requieren recolección</b> y uno se acerca al límite.</p></section>
+<section class="kpis" aria-label="Indicadores"><div class="kpi"><small>Separados hoy</small><strong>33,6 kg</strong><small>+23 % vs. ayer</small></div><div class="kpi"><small>Últimos 7 días</small><strong>189 kg</strong></div><div class="kpi"><small>Últimos 30 días</small><strong>788 kg</strong></div><div class="kpi"><small>Depósitos hoy</small><strong>149</strong></div></section>
+<section class="section" id="alertas"><h2>Prioridades de recolección</h2><div id="alertList" class="alerts"></div><p><small>El diseño prevé una alerta por ciclo de llenado en la web, LCD, buzzer y Telegram.</small></p></section>
+<section class="grid" id="campus"><article class="card"><h2>Mapa del campus</h2><small>Plano esquemático · Selecciona un punto o código</small><div class="map" id="map"><div class="zone" style="inset:15% 51% 38% 9%"></div><div class="zone" style="inset:14% 11% 47% 62%"></div><div class="zone" style="inset:63% 37% 9% 24%"></div></div><div id="codes" class="list" aria-label="Contenedores"></div><p><small>Normal &lt; 80 % · Casi lleno 80–89 % · Lleno desde 90 %</small></p></article><article class="card" id="detail" aria-live="polite"></article></section>
+<section class="grid" id="datos"><article class="card"><h2>Residuos separados</h2><div id="periods" class="filters" aria-label="Periodo"><button data-p="0">Hoy</button><button data-p="1">7 días</button><button data-p="2">30 días</button></div><div id="totals" aria-live="polite"></div></article><article class="card"><h2>Composición del mes</h2><p class="muted">Los orgánicos representan el 60 % del peso.</p><div class="stack" id="composition" aria-hidden="true"></div><div class="legend" id="legend"></div></article></section>
+<section class="grid" id="historial"><article class="card"><h2>Depósitos de hoy · C01</h2><div class="filters"><label for="material">Material</label><select id="material"><option value="">Todos</option><option>Metal</option><option>Orgánico</option><option>Papel y cartón</option></select></div><div class="table"><table><thead><tr><th>Hora</th><th>Tipo</th><th>Peso</th><th>Nivel</th></tr></thead><tbody id="rows"></tbody></table></div></article><article class="card"><h2>Recolecciones registradas</h2><div class="table"><table><thead><tr><th>Fecha</th><th>Contenedor</th><th>Retirado</th></tr></thead><tbody><tr><td>04 dic.</td><td>C02</td><td>8,4 kg</td></tr><tr><td>04 dic.</td><td>C06</td><td>5,1 kg</td></tr><tr><td>03 dic.</td><td>C04</td><td>6,7 kg</td></tr><tr><td>02 dic.</td><td>C03</td><td>7,9 kg</td></tr></tbody></table></div><details><summary>Ver ejemplo de evento ESP32</summary><p class="muted">Evento de Wokwi. La integración prevista enviará datos del ESP32 a Firebase.</p><pre>{
+  "contenedor": "C01",
+  "tipo": "METAL",
+  "peso_g": 32.0,
+  "acumulado_g": 180.0,
+  "nivel_pct": 36,
+  "ts": "2026-12-03 10:05"
+}</pre></details></article></section>
+</main>
+<script>
+const bins=[
+ ['Escuela de Ingeniería Mecánica',[36,58,22],23,27],
+ ['Comedor universitario',[20,93,40],43,55],
+ ['Biblioteca Central',[15,35,84],68,27],
+ ['Parque de Derecho',[30,55,25],29,77],
+ ['Campo de fútbol UNT',[62,38,28],57,83],
+ ['Escuela de Informática',[18,30,91],82,58]
+];
+const materials=['Metal','Orgánico','Papel y cartón'];
+const colors=['#ffd36e','#d38e65','#80bbff'];
+const statusFor=n=>n>=90?['Lleno','var(--red)']:n>=80?['Casi lleno','var(--amber)']:['Normal','var(--mint)'];
+const code=i=>'C0'+(i+1);
+const byId=id=>document.getElementById(id);
+const map=byId('map'),codes=byId('codes'),detail=byId('detail');
+function selectBin(i,jump=false){
+ const [name,levels]=bins[i], [status,color]=statusFor(Math.max(...levels));
+ document.querySelectorAll('[data-bin]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.bin)===i));
+ detail.innerHTML='<small>'+code(i)+' · '+(i===0?'Prototipo':'Contenedor simulado')+'</small><h2>'+name+'</h2><p><span class="pill" style="color:'+color+'">'+status+'</span></p>'+levels.map((n,j)=>'<div class="level"><span>'+materials[j]+'</span><b>'+n+' %</b><div class="track" role="meter" aria-label="'+materials[j]+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+n+'"><div class="fill" style="width:'+n+'%;background:'+colors[j]+'"></div></div></div>').join('');
+ if(jump){
+  detail.setAttribute('tabindex','-1');
+  detail.focus({preventScroll:true});
+  detail.scrollIntoView({block:'nearest'});
+ }
+}
+bins.forEach(([name,levels,x,y],i)=>{
+ const label=code(i), [,color]=statusFor(Math.max(...levels));
+ map.insertAdjacentHTML('beforeend','<button class="pin" data-bin="'+i+'" aria-label="'+label+' '+name+'" style="left:'+x+'%;top:'+y+'%;--status:'+color+'">'+label+'</button>');
+ codes.insertAdjacentHTML('beforeend','<button data-bin="'+i+'" aria-label="'+label+' '+name+'">'+label+'</button>');
+});
+document.querySelectorAll('[data-bin]').forEach(b=>b.addEventListener('click',()=>selectBin(Number(b.dataset.bin))));
+[1,5,2].forEach(i=>{
+ const [name,levels]=bins[i], n=Math.max(...levels), j=levels.indexOf(n), [,color]=statusFor(n);
+ const b=document.createElement('button');
+ b.className='alert';b.style.setProperty('--status',color);
+ b.innerHTML='<small>'+code(i)+' · '+name+'</small><strong>'+materials[j]+' · '+n+' %</strong><span>'+(n>=90?'Programar recolección hoy':'Revisar mañana')+'</span>';
+ b.addEventListener('click',()=>selectBin(i,true));byId('alertList').append(b);
+});
+selectBin(1);
+const totals=[33.6,189,788],display=['33,6','189','788'];
+const periodButtons=[...byId('periods').querySelectorAll('button')];
+function selectPeriod(i){
+ periodButtons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ byId('totals').innerHTML='<h3>'+display[i]+' kg</h3><div class="track" style="margin-top:12px"><div class="fill" style="background:var(--mint);width:'+100*totals[i]/788+'%"></div></div><p><small>Escala común hasta 788 kg</small></p>';
+}
+periodButtons.forEach((b,i)=>b.addEventListener('click',()=>selectPeriod(i)));selectPeriod(0);
+[10,60,30].forEach((n,i)=>{
+ byId('composition').insertAdjacentHTML('beforeend','<span style="width:'+n+'%;background:'+colors[i]+'"></span>');
+ byId('legend').insertAdjacentHTML('beforeend','<div><span>'+materials[i]+'</span><strong>'+['82,1','470','235'][i]+' kg · '+n+' %</strong></div>');
+});
+const deposits=[
+ ['10:32',1,215,24],['10:08',1,234,51],['09:50',2,11,30],['09:24',1,229,52],['09:18',0,34,46],
+ ['08:55',1,233,30],['08:50',1,113,26],['08:33',0,50,57],['08:22',1,121,24],['08:07',1,231,43]
+];
+function renderDeposits(){
+ const filter=byId('material').value;
+ byId('rows').innerHTML=deposits.filter(([,i])=>!filter||materials[i]===filter).map(([time,i,weight,level])=>'<tr><td>'+time+'</td><td style="color:'+colors[i]+'">'+materials[i]+'</td><td>'+weight+' g</td><td>'+level+' %</td></tr>').join('');
+}
+byId('material').addEventListener('change',renderDeposits);renderDeposits();
+</script></html>
