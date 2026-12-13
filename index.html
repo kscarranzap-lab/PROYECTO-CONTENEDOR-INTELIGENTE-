@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contenedores inteligentes UNT</title>
+<style>
+:root{color-scheme:dark;--bg:#081411;--card:#11221d;--line:#294238;--ink:#f1fbf5;--muted:#a8beb3;--mint:#a7f374;--red:#ff9a8e;--amber:#ffd27d}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header{border-bottom:1px solid var(--line)}header>div,main{max-width:1260px;margin:auto;padding:0 28px}header>div{min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:inherit;text-decoration:none}nav{display:flex;gap:24px;color:var(--muted)}small,.muted{color:var(--muted)}small{font-size:.875rem}.brand{font-weight:800}.brand b{color:var(--mint);margin-right:10px}.demo,.pill{border:1px solid currentColor;border-radius:30px;padding:4px 10px;font-size:.875rem;white-space:nowrap}.demo{color:var(--mint)}main{padding-bottom:50px}.hero{margin:32px 0 18px;padding:34px;background:radial-gradient(ellipse at 93% 0,#39582b,transparent 60%),#13281e;border:1px solid var(--line);border-radius:24px}.hero small{color:var(--mint);font-weight:700}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.2rem,6vw,4.7rem);line-height:1.02;letter-spacing:-.065em;margin:12px 0}h2{font-size:1.35rem;letter-spacing:-.02em}p{margin-top:7px}.kpis,.grid,.alerts{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1.25fr 1fr;margin-top:22px}.alerts{grid-template-columns:repeat(3,1fr);margin-top:10px}.card,.kpi,.alert{border:1px solid var(--line);border-radius:17px;padding:20px;background:var(--card);min-width:0}.kpi strong{display:block;font-size:2rem;letter-spacing:-.06em}.section{margin-top:26px}.alert{text-align:left;width:100%;color:var(--ink);border-left:4px solid var(--status)}.alert strong{color:var(--status);display:block;font-size:1.25rem}.level{display:grid;grid-template-columns:1fr auto;gap:5px;margin-top:13px}.track{grid-column:span 2;height:9px;border-radius:10px;background:#263a33;overflow:hidden}.fill{height:100%;border-radius:10px}.map{position:relative;min-height:268px;margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 27px,#ffffff09 28px 29px),repeating-linear-gradient(90deg,#193029 0 27px,#ffffff12 28px 29px)}.zone{position:absolute;background:#253f34;border:1px solid #3d5b4c;border-radius:10px;transform:rotate(-12deg)}button,select{font:inherit;color:inherit;cursor:pointer}button:hover,button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.pin{position:absolute;transform:translate(-50%,-50%);padding:4px 9px;border:1px solid var(--status);border-radius:20px;background:#10211b;color:var(--status);font-weight:800}.pin[aria-pressed=true]{background:var(--status);color:#111b12}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.filters button,select,.list button{border:1px solid var(--line);border-radius:9px;background:#152b23;padding:5px 10px}.filters button[aria-pressed=true],.list button[aria-pressed=true]{background:var(--mint);color:#152411}.list{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}.stack{display:flex;height:18px;overflow:hidden;border-radius:20px;margin:20px 0}.legend>div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.table{overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);text-align:left}th{font-size:.875rem;color:var(--muted)}details{margin-top:20px}summary{cursor:pointer}pre{overflow:auto;color:var(--mint)}@media(max-width:740px){nav{display:none}.grid{grid-template-columns:1fr}.kpis,.alerts{grid-template-columns:repeat(2,1fr)}header>div,main{padding-inline:14px}.hero{padding:23px}.card,.alert,.kpi{padding:14px}}@media(max-width:380px){.alerts{grid-template-columns:1fr}}
+</style>
+<header><div><a class="brand" href="#inicio"><b>UNT</b> Contenedores inteligentes</a><nav aria-label="Secciones"><a href="#alertas">Alertas</a><a href="#campus">Campus</a><a href="#datos">Datos</a><a href="#historial">Historial</a></nav><span class="demo" id="estadoConexion">Conectando…</span></div></header>
+<main id="inicio">
+<section class="hero"><small>Ciudad Universitaria · Programación II</small><h1>Monitoreo de residuos</h1><p id="resumen"></p></section>
+<section class="kpis" aria-label="Indicadores"><div class="kpi"><small>Separados hoy · C01</small><strong id="kHoy">–</strong><small id="kHoyNota"></small></div><div class="kpi"><small>Últimos 7 días</small><strong id="k7">–</strong></div><div class="kpi"><small>Últimos 30 días</small><strong id="k30">–</strong></div><div class="kpi"><small>Depósitos hoy</small><strong id="kDep">–</strong></div></section>
+<section class="section" id="alertas"><h2>Prioridades de recolección</h2><div id="alertList" class="alerts"></div><p><small>El diseño prevé una alerta por ciclo de llenado en la web, LCD, buzzer y Telegram.</small></p></section>
+<section class="grid" id="campus"><article class="card"><h2>Mapa del campus</h2><small>Plano esquemático · Selecciona un punto o código</small><div class="map" id="map"><div class="zone" style="inset:15% 51% 38% 9%"></div><div class="zone" style="inset:14% 11% 47% 62%"></div><div class="zone" style="inset:63% 37% 9% 24%"></div></div><div id="codes" class="list" aria-label="Contenedores"></div><p><small>Normal &lt; 80 % · Casi lleno 80–89 % · Lleno desde 90 %</small></p></article><article class="card" id="detail" aria-live="polite"></article></section>
+<section class="grid" id="datos"><article class="card"><h2>Residuos separados</h2><div id="periods" class="filters" aria-label="Periodo"><button data-p="0">Hoy</button><button data-p="1">7 días</button><button data-p="2">30 días</button></div><div id="totals" aria-live="polite"></div></article><article class="card"><h2>Composición del mes</h2><p class="muted" id="compNota"></p><div class="stack" id="composition" aria-hidden="true"></div><div class="legend" id="legend"></div></article></section>
+<section class="grid" id="historial"><article class="card"><h2>Últimos depósitos · C01 (real)</h2><div class="filters"><label for="material">Material</label><select id="material"><option value="">Todos</option><option>Metal</option><option>Orgánico</option><option>Papel y cartón</option></select></div><div class="table"><table><thead><tr><th>Hora</th><th>Tipo</th><th>Peso</th><th>Nivel</th></tr></thead><tbody id="rows"></tbody></table></div></article><article class="card"><h2>Recolecciones registradas</h2><div class="table"><table><thead><tr><th>Fecha</th><th>Contenedor</th><th>Retirado</th></tr></thead><tbody><tr><td>04 dic.</td><td>C02</td><td>8,4 kg</td></tr><tr><td>04 dic.</td><td>C06</td><td>5,1 kg</td></tr><tr><td>03 dic.</td><td>C04</td><td>6,7 kg</td></tr><tr><td>02 dic.</td><td>C03</td><td>7,9 kg</td></tr></tbody></table></div><details><summary>Ver ejemplo de evento ESP32</summary><p class="muted">Evento de Wokwi. La integración prevista enviará datos del ESP32 a Firebase.</p><pre>{
+  "contenedor": "C01",
+  "tipo": "METAL",
+  "peso_g": 32.0,
+  "acumulado_g": 180.0,
+  "nivel_pct": 36,
+  "ts": "2026-12-03 10:05"
+}</pre></details></article></section>
+</main>
+<script>
+// ====== Conexión con la base de datos (Firebase Realtime Database) ======
+const FIREBASE_URL='https://contenedor-inteligente-16052-default-rtdb.firebaseio.com';
+const CAPACIDAD_G=1500;   // igual que en el ESP32
+
+// C01 = prototipo real (sus niveles llegan de Firebase). C02–C06 = simulados.
+const bins=[
+ ['Prototipo · Escuela de Ingeniería Mecánica',[0,0,0],23,27],
+ ['Comedor universitario',[20,93,40],43,55],
+ ['Biblioteca Central',[15,35,84],68,27],
+ ['Parque de Derecho',[30,55,25],29,77],
+ ['Campo de fútbol UNT',[62,38,28],57,83],
+ ['Escuela de Informática',[18,30,91],82,58]
+];
+const materials=['Metal','Orgánico','Papel y cartón'];
+const colors=['#ffd36e','#d38e65','#80bbff'];
+const statusFor=n=>n>=90?['Lleno','var(--red)']:n>=80?['Casi lleno','var(--amber)']:['Normal','var(--mint)'];
+const code=i=>'C0'+(i+1);
+const byId=id=>document.getElementById(id);
+const map=byId('map'),codes=byId('codes'),detail=byId('detail');
+const tipoIndice=t=>({METAL:0,ORGANICO:1,HUMEDO:1,PAPEL:2,SECO:2})[t]??2;
+const kg=g=>(g/1000).toLocaleString('es-PE',{maximumFractionDigits:2})+' kg';
+let seleccionado=0, eventos=[];
+
+// ---------- Mapa y detalle ----------
+function selectBin(i,jump=false){
+ seleccionado=i;
+ const [name,levels]=bins[i], [status,color]=statusFor(Math.max(...levels));
+ document.querySelectorAll('[data-bin]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.bin)===i));
+ detail.innerHTML='<small>'+code(i)+' · '+(i===0?'Prototipo (datos reales)':'Contenedor simulado')+'</small><h2>'+name+'</h2><p><span class="pill" style="color:'+color+'">'+status+'</span></p>'+levels.map((n,j)=>'<div class="level"><span>'+materials[j]+'</span><b>'+n+' %</b><div class="track" role="meter" aria-label="'+materials[j]+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+n+'"><div class="fill" style="width:'+n+'%;background:'+colors[j]+'"></div></div></div>').join('');
+ if(jump){detail.setAttribute('tabindex','-1');detail.focus({preventScroll:true});detail.scrollIntoView({block:'nearest'});}
+}
+function dibujarMapa(){
+ map.querySelectorAll('.pin').forEach(p=>p.remove()); codes.innerHTML='';
+ bins.forEach(([name,levels,x,y],i)=>{
+  const label=code(i), [,color]=statusFor(Math.max(...levels));
+  map.insertAdjacentHTML('beforeend','<button class="pin" data-bin="'+i+'" aria-label="'+label+' '+name+'" style="left:'+x+'%;top:'+y+'%;--status:'+color+'">'+label+'</button>');
+  codes.insertAdjacentHTML('beforeend','<button data-bin="'+i+'" aria-label="'+label+' '+name+'">'+label+'</button>');
+ });
+ document.querySelectorAll('[data-bin]').forEach(b=>b.addEventListener('click',()=>selectBin(Number(b.dataset.bin))));
+ selectBin(seleccionado);
+}
+
+// ---------- Alertas ----------
+function dibujarAlertas(){
+ const lista=byId('alertList'); lista.innerHTML='';
+ const urgentes=bins.map((b,i)=>({i,n:Math.max(...b[1]),j:b[1].indexOf(Math.max(...b[1]))})).filter(a=>a.n>=80).sort((a,b)=>b.n-a.n);
+ if(!urgentes.length) lista.innerHTML='<p class="muted">Ningún contenedor está cerca de llenarse.</p>';
+ urgentes.forEach(({i,n,j})=>{
+  const [,color]=statusFor(n), b=document.createElement('button');
+  b.className='alert';b.style.setProperty('--status',color);
+  b.innerHTML='<small>'+code(i)+' · '+bins[i][0]+'</small><strong>'+materials[j]+' · '+n+' %</strong><span>'+(n>=90?'Programar recolección hoy':'Revisar mañana')+'</span>';
+  b.addEventListener('click',()=>selectBin(i,true)); lista.append(b);
+ });
+ const llenos=urgentes.filter(a=>a.n>=90).length, casi=urgentes.length-llenos;
+ byId('resumen').innerHTML='<b>'+llenos+' contenedor'+(llenos===1?'':'es')+' requiere'+(llenos===1?'':'n')+' recolección</b> y '+casi+' se acerca'+(casi===1?'':'n')+' al límite.';
+}
+
+// ---------- Cifras, periodos y composición (con los eventos reales) ----------
+const periodButtons=[...byId('periods').querySelectorAll('button')];
+let periodo=0;
+function sumaDesde(dias){
+ const desde=new Date(); desde.setHours(0,0,0,0); desde.setDate(desde.getDate()-(dias-1));
+ const lista=eventos.filter(e=>e.ts>=desde.getTime());
+ return {g:lista.reduce((s,e)=>s+e.peso,0), n:lista.length, porTipo:[0,1,2].map(t=>lista.filter(e=>e.tipo===t).reduce((s,e)=>s+e.peso,0))};
+}
+function selectPeriod(i){
+ periodo=i;
+ periodButtons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ const totales=[sumaDesde(1).g,sumaDesde(7).g,sumaDesde(30).g], max=Math.max(totales[2],1);
+ byId('totals').innerHTML='<h3>'+kg(totales[i])+'</h3><div class="track" style="margin-top:12px"><div class="fill" style="background:var(--mint);width:'+100*totales[i]/max+'%"></div></div><p><small>Datos reales del prototipo C01</small></p>';
+}
+periodButtons.forEach((b,i)=>b.addEventListener('click',()=>selectPeriod(i)));
+function dibujarCifras(){
+ const hoy=sumaDesde(1), ayer=sumaDesde(2).g-hoy.g;
+ byId('kHoy').textContent=kg(hoy.g);
+ byId('kHoyNota').textContent=ayer>0?((hoy.g>=ayer?'+':'')+Math.round((hoy.g-ayer)/ayer*100)+' % vs. ayer'):'';
+ byId('k7').textContent=kg(sumaDesde(7).g);
+ byId('k30').textContent=kg(sumaDesde(30).g);
+ byId('kDep').textContent=hoy.n;
+ selectPeriod(periodo);
+ const mes=sumaDesde(30), total=mes.g||1, pct=mes.porTipo.map(g=>Math.round(g/total*100));
+ byId('composition').innerHTML=pct.map((n,i)=>'<span style="width:'+n+'%;background:'+colors[i]+'"></span>').join('');
+ byId('legend').innerHTML=pct.map((n,i)=>'<div><span>'+materials[i]+'</span><strong>'+kg(mes.porTipo[i])+' · '+n+' %</strong></div>').join('');
+ const mayor=pct.indexOf(Math.max(...pct));
+ byId('compNota').textContent=mes.g?('Los residuos de '+materials[mayor].toLowerCase()+' representan el '+pct[mayor]+' % del peso.'):'Todavía no hay depósitos registrados.';
+}
+
+// ---------- Historial ----------
+function renderDeposits(){
+ const filter=byId('material').value;
+ const filas=eventos.filter(e=>!filter||materials[e.tipo]===filter).slice(0,20);
+ byId('rows').innerHTML=filas.length?filas.map(e=>'<tr><td>'+new Date(e.ts).toLocaleString('es-PE',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+'</td><td style="color:'+colors[e.tipo]+'">'+materials[e.tipo]+'</td><td>'+e.peso.toFixed(0)+' g</td><td>'+e.nivel+' %</td></tr>').join(''):'<tr><td colspan="4" class="muted">Sin depósitos todavía.</td></tr>';
+}
+byId('material').addEventListener('change',renderDeposits);
+
+// ---------- Leer Firebase cada 5 segundos ----------
+async function leerFirebase(){
+ try{
+  const [estado,ev]=await Promise.all([
+   fetch(FIREBASE_URL+'/contenedores/C01/estado.json').then(r=>r.json()),
+   fetch(FIREBASE_URL+'/eventos.json').then(r=>r.json())
+  ]);
+  if(estado) bins[0][1]=['metal','organico','papel'].map(k=>estado[k]?.nivel_pct??0);
+  eventos=Object.values(ev||{}).filter(e=>e&&typeof e.ts==='number').map(e=>({
+   ts:e.ts, tipo:tipoIndice(e.tipo), peso:Number(e.peso_g)||0,
+   nivel:Math.min(100,Math.round((Number(e.acumulado_g)||0)*100/CAPACIDAD_G))
+  })).sort((a,b)=>b.ts-a.ts);
+  byId('estadoConexion').textContent='En vivo · C01 real';
+ }catch(err){
+  byId('estadoConexion').textContent='Sin conexión a la base de datos';
+ }
+ dibujarMapa(); dibujarAlertas(); dibujarCifras(); renderDeposits();
+}
+leerFirebase();
+setInterval(leerFirebase,5000);
+</script></html>
